@@ -1,14 +1,12 @@
 // One engineer in a small frame, and everything keeps landing on them.
-// A flip-book at 24 pictures a second. It plays only while it is on the screen, and Pause stops it.
+// A flip-book at 24 pictures a second. It plays only while it is on the screen, and stands still for people who ask their device for less motion.
 (() => {
   const box = document.querySelector(".busy");
   if (!box) return;
   const W = 330, FLOOR = 184, SIZE = .78, MID = 160, TINY = .62;
-  const ink = (id, seed) => `<filter id="${id}" filterUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="210"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="${seed}"/><feDisplacementMap in="SourceGraphic" scale="2.8" xChannelSelector="R" yChannelSelector="G"/></filter>`;
   const star = `<path class="star" d="M0-7l2 5 5 0-4 3 2 5-5-3-5 3 2-5-4-3 5 0z"/>`;
-  box.innerHTML = `<svg viewBox="0 0 ${W} 210" aria-hidden="true"><defs>${ink("ink-0", 2)}${ink("ink-1", 7)}${ink("ink-2", 13)}</defs>
-    
-    <g class="stage">
+  box.innerHTML = `<svg viewBox="0 0 ${W} 210" aria-hidden="true">
+    <g class="stage"><path class="dark"/>
       <path d="M10 ${FLOOR + 1}c90-2 200 2 310 0"/><ellipse class="shadow" cy="${FLOOR + 5}" ry="4"/>
       <g class="guy">
         <path class="rush" d="M-34 -96h-18M-38 -72h-26M-32 -46h-16"/>
@@ -34,11 +32,11 @@
       <path class="gas"/><path class="waves"/><path class="bolt hot"/>
       <path class="sparks hot"/><g class="stars">${star.repeat(4)}</g>
       <g class="scuffle"><path class="paper" d="M-52 6c-20-8-16-34 4-34-4-24 24-34 36-18 10-20 40-14 38 8 22-6 36 18 20 32 14 14-2 36-20 28-6 20-34 20-40 4-14 14-40 4-38-20z"/><path d="M-26-8c12-16 34-8 28 6s-26 6-18-4M14 10c10-12 26-2 18 8M-62-24l-12-8M58-28l12-9M64 14l14 4M-58 22l-14 6"/></g>
-      <g class="puffs"></g><path class="dark" fill-rule="evenodd"/>
+      <g class="puffs"></g>
     </g>
     <text class="alert">!</text></svg>`;
 
-  const $ = s => box.querySelector(s), svg = $("svg"), stage = $(".stage"), guyEl = $(".guy"), talk = document.querySelector(".talk"), [say, reply] = talk.children, face = document.querySelector(".me .face"), lids = document.querySelector(".me .lids");
+  const $ = s => box.querySelector(s), svg = $("svg"), guyEl = $(".guy"), talk = document.querySelector(".talk"), [say, reply] = talk.children, face = document.querySelector(".me .face"), lids = document.querySelector(".me .lids");
   // My picture gives the orders in the speech bubble, blinks, leans towards trouble and jumps when something crashes
   const me = { q: 0, v: 0, lean: 0, words: "", bad: false };
   const write = (el, text, red) => { if (el.textContent !== text) el.textContent = text; el.classList.toggle("red", !!red); };
@@ -431,8 +429,9 @@
     if (fx.waves) for (let i = 0; i < fx.waves[1]; i++) waves += `M${fx.waves[0].x + 16 + i * 9} ${118 - i * 9}q${11 + i * 3} ${3 + i} ${13 + i * 4} ${15 + i * 5}`;
     put(".waves", waves);
     put(".bolt", fx.zap ? [-1, 1].map(s => `M${guy.x + s * 34} ${72 + frame % 3 * 6}l${s * 10} 10 ${s * -6} 5 ${s * 13} 13M${guy.x + s * 30} ${128 - frame % 3 * 5}l${s * 12} 5 ${s * -4} 7 ${s * 14} 8`).join("") + `M${hx + 16} ${hy}l10-7 2 10 14-8` : "");
-    show(".dark", fx.shown > .02);
-    if (fx.shown > .02) { const s = guy.dir, a = (p.f1 - 88) * .9; $(".dark").style.fillOpacity = fx.shown; put(".dark", `M-10-10H${W + 10}V220H-10z` + (guy.tool === "torch" ? `M${hx + s * 12} ${hy - 6}L${hx + s * 170} ${hy - 44 - a}V${hy + 62 - a}L${hx + s * 12} ${hy + 6}z` : "")); }
+    const beam = fx.shown > .02 && guy.tool === "torch";
+    show(".dark", beam);
+    if (beam) { const s = guy.dir, a = (p.f1 - 88) * .9; $(".dark").style.fillOpacity = fx.shown; put(".dark", `M${hx + s * 12} ${hy - 6}L${hx + s * 170} ${hy - 44 - a}V${hy + 62 - a}L${hx + s * 12} ${hy + 6}z`); }
     const term = fx.term && guy.since > .25 ? fx.term : null;
     talk.classList.toggle("code", !!term);
     if (term) {
@@ -460,7 +459,6 @@
     if (scuffle) $(".scuffle").setAttribute("transform", `translate(${guy.x} ${FLOOR - 50}) rotate(${Math.floor(frame / 3) * 67}) scale(${1.05 + .1 * Math.sin(now * 20)})`);
     show(".alert", alarm > 0);
     $(".alert").setAttribute("x", guy.x - guy.dir * 34); $(".alert").setAttribute("y", 104 - guy.lift);
-    if (frame % 5 === 0) stage.setAttribute("filter", `url(#ink-${frame / 5 % 3})`);
     svg.style.transform = jolt > .4 ? `translate(${((Math.random() - .5) * jolt).toFixed(1)}px, ${((Math.random() - .3) * jolt).toFixed(1)}px)` : "";
     frame++;
   }
@@ -471,18 +469,14 @@
   }
   const tale = story();
   tale.next();
-  let last = 0, ticket = 0, visible = false, paused = false;
+  let last = 0, ticket = 0, visible = false;
   const tick = time => {
-    ticket = visible && !paused ? requestAnimationFrame(tick) : 0;
+    ticket = visible ? requestAnimationFrame(tick) : 0;
     if (time - last < 38 || document.querySelector("dialog[open]")) return;
     step(Math.min(.05, (time - last) / 1000)); draw();
     last = time;
   };
-  const wake = () => { if (!ticket && visible && !paused) ticket = requestAnimationFrame(tick); };
-  const button = document.createElement("button");
-  button.type = "button"; button.className = "textbtn"; button.textContent = "Pause"; button.setAttribute("aria-label", "Pause the animation");
-  button.onclick = () => { paused = !paused; button.textContent = paused ? "Play" : "Pause"; button.setAttribute("aria-label", button.textContent + " the animation"); wake(); };
-  box.append(button);
+  const wake = () => { if (!ticket && visible) ticket = requestAnimationFrame(tick); };
   draw();
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; wake(); }).observe(box);
 })();
