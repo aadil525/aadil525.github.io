@@ -4,6 +4,13 @@
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const $ = id => document.getElementById(id);
 
+  // ---- Reading the page, for the laptop's answers ----
+  const tidy = el => el.textContent.replace(/\s+/g, " ").trim();
+  const rows = section => [...document.querySelectorAll(section + " .rows > div")].map(row => [...row.children].map(tidy));
+  const jobs = () => [...document.querySelectorAll("#experience .jobs > li")].map(job => ({
+    title: tidy(job.querySelector("h3")), where: tidy(job.querySelector(".where")), when: tidy(job.querySelector(".when")),
+    points: [...job.querySelectorAll("ul li")].map(tidy), awards: (job.querySelector(".award")?.innerHTML.split(/<br\s*\/?>/) || []).map(text => text.trim()) }));
+
   // ---- Devices, and what each one answers. The first command is the one the engineer types. ----
   const devices = {
     firewall: { name: "Firewall", picture: "firewall", ip: "10.0.1.254", prompt: "firewall# ", commands: [
@@ -29,15 +36,21 @@
         out: "Session-id:1, Status:UP-ACTIVE, IKE count:1, CHILD count:1\n\nTunnel-id  Local            Remote            Status  Role\n48291037   203.0.113.2/500  198.51.100.8/500  READY   INITIATOR\n  Encr: AES-CBC, keysize: 256, Hash: SHA256, DH Grp:14" },
       { run: "show crypto ipsec sa", say: "Packets are going both ways, locked and unlocked. A healthy tunnel.",
         out: "interface: outside\n    current_peer: 198.51.100.8\n    #pkts encaps: 88120, #pkts encrypt: 88120\n    #pkts decaps: 87954, #pkts decrypt: 87954" }] },
+    // The laptop reads its answers from the page itself, so they always match the Experience, Skills and Certificates sections
     laptop: { name: "Laptop", picture: "laptop", prompt: "adil-mir# ", commands: [
       { run: "show version", say: "That is me. Pick another command to see more.",
-        out: "Adil Mir, Network and Cloud Security Engineer\nUptime:    6 years\nRunning:   Cloud Support Engineer, AWS\nPrevious:  Technical Consulting Engineer, Cisco\nLocation:  Bengaluru, India" },
-      { run: "show experience", say: "The full story is under Experience, further down.",
-        out: "2024 - now   Amazon Web Services  Cloud Support Engineer\n2022 - 2024  Cisco Systems        Technical Consulting Engineer\n2020 - 2022  Experis IT           Technical Support Engineer" },
-      { run: "show skills", say: "These are what I use most.",
-        out: "Cloud      VPC, Route 53, WAF, Network Firewall, CloudWatch\nSecurity   Cisco ASA, Firepower, IPsec VPN, IDS/IPS\nRouting    BGP, OSPF, EIGRP, MPLS\nTools      Wireshark, tcpdump, MTR, dig, Python" },
-      { run: "show certificates", say: "Dates are under Certificates, further down.",
-        out: "AWS Certified CloudOps Engineer, Associate\nAWS Certified AI Practitioner\nAWS Certified Solutions Architect, Associate" },
+        get out() {
+          const [first, ...before] = jobs(), job = j => `${j.title}, ${j.where.split(",")[0]}`, certs = rows("#certificates");
+          return ["Adil Mir, Network and Cloud Security Engineer", "Uptime:    6 years", "Location:  Bengaluru, India", "Running:   " + job(first), ...before.map(j => "Previous:  " + job(j)),
+            ...first.awards.map(a => "Award:     " + a), ...certs.filter(c => !/^Held|University/.test(c[1])).map(c => "Licence:   " + c[0]),
+            ...certs.filter(c => /University/.test(c[1])).map(c => `Education: ${c[0]}, ${c[1]}`)].join("\n");
+        } },
+      { run: "show experience", say: "That is all of it, newest job first. Scroll inside the window to read on.",
+        get out() { return jobs().map(j => [`${j.title}`, j.where, j.when, ...j.points.map(p => "- " + p), ...j.awards.map(a => "* " + a)].join("\n")).join("\n\n"); } },
+      { run: "show skills", say: "Everything I work with. Scroll inside the window to read on.",
+        get out() { return rows("#skills").map(([name, list]) => `${name}:\n${list}`).join("\n\n"); } },
+      { run: "show certificates", say: "My certificates and my degree, with dates.",
+        get out() { return rows("#certificates").map(([name, when]) => `${name}\n  ${when}`).join("\n"); } },
       { run: "show contact", say: "I would be glad to hear from you.", out: "Email      aadilmeer62@gmail.com\nPhone      +91 6005780239\nLinkedIn   linkedin.com/in/adilayubmir" }] }
   };
 
@@ -81,7 +94,7 @@
     <path class="keys" d="M120 102l-3-7M129 101l1-8M137 103l5-6"/></g></svg>`;
 
   // Colours, as a terminal would show them: addresses, good news, bad news
-  const words = /(\b\d{1,3}(?:\.\d{1,3}){3}(?:\/\d+)?\b)|\b(READY|UP-ACTIVE|active|connected|permit|Welcome|ok)\b|(% .*|incident|\b(?:drop|acl-drop|denied|deny|notconnect)\b)/g;
+  const words = /(\b\d{1,3}(?:\.\d{1,3}){3}(?:\/\d+)?\b)|\b(READY|UP-ACTIVE|active|connected|permit|Welcome|ok)\b|(% .*|\bincident\b|\b(?:drop|acl-drop|denied|deny|notconnect)\b)/g;
   function paint(el, text) {
     let at = 0;
     for (const m of text.matchAll(words)) {
@@ -108,8 +121,14 @@
     return mine === turn;
   }
   async function answer(out, say, mine) {
-    for (const text of out.split("\n")) { line(text); await wait(50); if (mine !== turn) return; }
-    line();
+    // A long answer stays at its first line, so it can be read from the top
+    const asked = screen.lastElementChild;
+    for (const text of out.split("\n")) {
+      line(text);
+      screen.scrollTop += Math.min(0, asked.getBoundingClientRect().top - screen.getBoundingClientRect().top);
+      await wait(50); if (mine !== turn) return;
+    }
+    const top = screen.scrollTop; line(); if (asked.getBoundingClientRect().top < screen.getBoundingClientRect().top) screen.scrollTop = top;
     bubble.textContent = say; bubble.hidden = !say;
   }
   const stop = () => { ssh.classList.remove("typing", "coffee", "dark"); return ++turn; };
@@ -141,6 +160,7 @@
     now = devices[here = id];
     for (const key in devices) { buttons[key].map.classList.toggle("active", key === id); buttons[key].tab.setAttribute("aria-pressed", key === id); }
     ssh.setAttribute("aria-label", now.ip ? "SSH session on the " + now.name : "Command line");
+    ssh.classList.toggle("story", !now.ip);
     $("prompt").textContent = now.prompt.trim();
     $("ssh-title").textContent = now.ip ? now.ip + " - SSH" : "adil-mir - Terminal";
     tries.replaceChildren(...now.commands.map(c => {

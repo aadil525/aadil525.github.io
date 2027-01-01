@@ -410,6 +410,8 @@ dialog .lab { padding: 1.6rem clamp(1.1rem, 3vw, 2.2rem) 1.4rem; }
   /* Small text, sized so that 64 letters fit across any phone */
   .ssh .tty { padding: .6rem .6rem .5rem; font-size: calc((100vw - 2.6rem) / 38.6); }
   .ssh .tty pre { height: min(17rem, 100dvh - 26.2rem); min-height: 9rem; scrollbar-width: none; line-height: 1.5; }
+  /* The laptop answers in sentences, not wide tables, so its text can be bigger */
+  .ssh.story .tty pre { font-size: .84rem; scrollbar-width: thin; }
   .ssh .tries { gap: .4rem; }
   .ssh .tries button { padding: .45rem .6rem; font-size: .8rem; }
   .ssh .tty label { align-items: center; padding-top: .4rem; font-size: .8rem; }
