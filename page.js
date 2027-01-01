@@ -1,6 +1,6 @@
-// The menu, the moving line, the problem pop-ups, WhatsApp and the local time.
+// The menu, the problem pop-ups, WhatsApp and the local time.
 (() => {
-  const $ = id => document.getElementById(id), calm = matchMedia("(prefers-reduced-motion: reduce)").matches, wait = ms => new Promise(done => setTimeout(done, ms));
+  const $ = id => document.getElementById(id);
   document.querySelectorAll("a.brand").forEach(a => a.insertAdjacentHTML("afterbegin", a.closest(".foot") ? LOGO("#e4e6e6", "#dc9a8e") : LOGO()));
 
   // Menu: the thick line shows which section you are in
@@ -12,14 +12,6 @@
   const all = [...links, ...sheet.children], parts = links.map(a => document.querySelector(a.getAttribute("href")));
   const where = () => { let on = parts[0]; for (const p of parts) if (p.getBoundingClientRect().top < innerHeight * .4) on = p; if (scrollY + innerHeight > document.documentElement.scrollHeight - 4) on = parts.at(-1); all.forEach(a => { const yes = a.getAttribute("href") === "#" + on.id; a.classList.toggle("on", yes); yes ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"); }); };
   addEventListener("scroll", where, { passive: true }); addEventListener("resize", where); where();
-
-  // The one brand movement, only when someone presses play
-  const wire = $("wire"), play = $("play"), w = () => Math.max(260, wire.clientWidth), line = state => LINE({ w: w(), at: .68, s: innerWidth < 860 ? 5 : 6, state }), path = broken => PATH([["laptop", ""], ["router", ""], ["server", ""]], broken, { w: w(), size: 68, labels: false });
-  let busy = false, width = innerWidth;
-  async function show(html) { const next = document.createElement("div"); next.innerHTML = html; wire.append(next); if (!calm) { next.animate({ opacity: [0, 1] }, { duration: 250, fill: "backwards" }); [...wire.children].slice(0, -1).forEach(e => e.animate({ opacity: [1, 0] }, { duration: 250, fill: "forwards" })); await wait(260); } wire.replaceChildren(next); }
-  wire.innerHTML = `<div>${line("break")}</div>`;
-  play.onclick = async () => { if (busy) return; busy = true; for (const [html, ms] of [[line("whole"), 500], [line("break"), 800], [path(1), 1300], [path(-1), 900], [line("whole"), 0]]) { await show(html); await wait(ms); } play.textContent = "Play again"; busy = false; };
-  addEventListener("resize", () => { if (!busy && width !== innerWidth) { width = innerWidth; wire.innerHTML = `<div>${line("break")}</div>`; } });
 
   // Problems: what it is, how I find it, tools, and which demo to run
   const PROBLEMS = {
