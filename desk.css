@@ -425,3 +425,7 @@ dialog .lab { padding: 1.6rem clamp(1.1rem, 3vw, 2.2rem) 1.4rem; }
   .ideas span:nth-of-type(5) { opacity: 1; }
   .busy *, .typist, .typist * { animation: none !important; }
 }
+
+/* Contact links with their drawing */
+.links a { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; white-space: nowrap; }
+.links .icon { flex: none; width: 38px; height: 38px; }

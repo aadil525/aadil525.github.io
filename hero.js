@@ -38,7 +38,7 @@
         out: "Cloud      VPC, Route 53, WAF, Network Firewall, CloudWatch\nSecurity   Cisco ASA, Firepower, IPsec VPN, IDS/IPS\nRouting    BGP, OSPF, EIGRP, MPLS\nTools      Wireshark, tcpdump, MTR, dig, Python" },
       { run: "show certificates", say: "Dates are under Certificates, further down.",
         out: "AWS Certified CloudOps Engineer, Associate\nAWS Certified AI Practitioner\nAWS Certified Solutions Architect, Associate" },
-      { run: "show contact", say: "I would be glad to hear from you.", out: "Email      aadilmeer62@gmail.com\nLinkedIn   linkedin.com/in/adilayubmir" }] }
+      { run: "show contact", say: "I would be glad to hear from you.", out: "Email      aadilmeer62@gmail.com\nPhone      +91 6005780239\nLinkedIn   linkedin.com/in/adilayubmir" }] }
   };
 
   // Short forms work, like on a real device: sh ip ro
