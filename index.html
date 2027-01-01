@@ -15,7 +15,7 @@
 <link rel="icon" href="logo.svg?v=e8b2bbda" type="image/svg+xml">
 <link rel="stylesheet" href="brand.css?v=a83415a1">
 <link rel="stylesheet" href="demos.css?v=9f57ddf4">
-<link rel="stylesheet" href="site.css?v=d4585b86">
+<link rel="stylesheet" href="site.css?v=05e2c1aa">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -49,7 +49,7 @@
   <h2 class="h2">Log in to a device</h2>
   <p style="margin:-8px 0 24px">Choose one to see what an engineer sees. Nothing here is real, so you can't break anything.</p>
   <div class="devices" id="devices"></div>
-  <div id="desk" hidden><div class="desk"><form class="tty" id="tty"><div class="tty-bar"><span aria-hidden="true">&gt;_</span><b id="d-name"></b><button type="button" id="d-shut" aria-label="Close the terminal"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2 2 14"/></svg></button></div><pre id="screen" role="log" tabindex="0" aria-label="Command line output"></pre><label><span id="prompt" aria-hidden="true"></span><span class="typing"><input id="command" type="text" aria-label="Type a command" placeholder="type help" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80" disabled></span></label></form>
+  <div id="desk" hidden><div class="desk"><form class="tty" id="tty"><div class="tty-bar"><span aria-hidden="true">&gt;_</span><b id="d-name"></b><button type="button" id="d-sound" class="sound" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 12.5c2 0 4 .2 6 0l7-6c.3 6 .2 13 0 19l-7-5.5c-2-.2-4 0-6 0-.3-2.5-.2-5 0-7.5z"/><path class="waves" d="M22 12c1.8 2.3 1.9 5.5 0 8M25.5 9c3.3 4 3.4 10 0 14"/><path class="off" d="M23 13l6 6.5M29 13l-6 6.5"/></svg></button><button type="button" id="d-shut" aria-label="Close the terminal"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2 2 14"/></svg></button></div><pre id="screen" role="log" tabindex="0" aria-label="Command line output"></pre><label><span id="prompt" aria-hidden="true"></span><span class="typing"><input id="command" type="text" aria-label="Type a command" placeholder="type help" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80" disabled></span></label></form>
   <div class="helper"><p id="say" role="status"></p><div id="helper"></div></div></div>
   <div class="tries" id="tries" role="group" aria-label="Commands to try"></div></div>
 </section>
@@ -191,7 +191,8 @@
 <script src="brand.js?v=a09f5c11"></script>
 <script src="demos.js?v=f9a17519"></script>
 <script src="engineer.js?v=43490e42"></script>
-<script src="terminal.js?v=da6a98ac"></script>
+<script src="sound.js?v=46fb808f"></script>
+<script src="terminal.js?v=f501d7bd"></script>
 <script src="page.js?v=11bc1b47"></script>
 </body>
 </html>

@@ -78,13 +78,18 @@
 
   const tty = $("tty"), screen = $("screen"), input = $("command"), say = $("say"), tries = $("tries"), buttons = {};
   const wait = ms => new Promise(done => setTimeout(done, calm ? 0 : ms)); let turn = 0, now = null;
+  // Each terminal has its own sound switch. It is on at first, and the choice lasts until the page is closed
+  const volume = $("d-sound"), sfx = name => { if (!now.quiet) window.sound?.play(name); };
+  const showSound = () => { volume.setAttribute("aria-pressed", String(!now.quiet)); volume.title = now.quiet ? "Sound is off" : "Sound is on"; };
+  if (!window.sound) volume.remove();
+  volume.onclick = () => { now.quiet = !now.quiet; showSound(); now.quiet ? window.sound.stop() : sfx("pop"); };
   // Only bad news gets a colour: red means a fault
   const line = (text = "", tag = "span") => { const el = document.createElement(tag); let at = 0; for (const m of text.matchAll(/% .*|\bincident\b|\b(?:drop|acl-drop|denied|deny|notconnect)\b/g)) { const bad = document.createElement("em"); bad.textContent = m[0]; el.append(text.slice(at, m.index), bad); at = m.index + m[0].length; } el.append(text.slice(at)); screen.append(el, "\n"); return el; };
   const asked = text => { const el = line(now.prompt, "b"), s = document.createElement("span"); s.textContent = text; el.append(s); screen.scrollTop = screen.scrollHeight; return [el, s]; };
   // A long answer stays at its first line, so it can be read from the top
   function answer(out, words, from) { out.split("\n").forEach(t => line(t)); line(); tty.classList.remove("busy"); screen.scrollTop = from.offsetTop - 12; say.textContent = words; }
-  async function type(text) { const mine = ++turn; tty.classList.add("busy"); const [el, s] = asked(""); for (let i = 1; i <= text.length; i++) { s.textContent = text.slice(0, i); await wait(text.length > 40 ? 10 : 30); if (mine !== turn) { s.textContent = text; line(); return null; } } return el; }
-  async function restart(words) { const mine = ++turn; tty.classList.remove("busy"); for (const t of ["Restarting " + now.name + "...", "Power .................... ok", "Memory ................... ok", "Saved settings ........... ok", "Network ports ............ ok", "", now.name + " is back.", ""]) { line(t); screen.scrollTop = screen.scrollHeight; await wait(350); if (mine !== turn) return; } say.textContent = words; }
+  async function type(text) { const mine = ++turn; tty.classList.add("busy"); const [el, s] = asked(""); for (let i = 1; i <= text.length; i++) { s.textContent = text.slice(0, i); if (!calm && text[i - 1] !== " " && (text.length <= 40 ? i % 2 : i % 4 === 1)) sfx("key"); await wait(text.length > 40 ? 10 : 30); if (mine !== turn) { s.textContent = text; line(); return null; } } return el; }
+  async function restart(words) { const mine = ++turn; tty.classList.remove("busy"); sfx("fault"); for (const t of ["Restarting " + now.name + "...", "Power .................... ok", "Memory ................... ok", "Saved settings ........... ok", "Network ports ............ ok", "", now.name + " is back.", ""]) { line(t); if (t.endsWith(" ok") && !calm) sfx("key"); if (t.endsWith("is back.")) sfx("fixed"); screen.scrollTop = screen.scrollHeight; await wait(350); if (mine !== turn) return; } say.textContent = words; }
   const secret = (text, el) => { const s = secrets.find(x => x[0].test(text)); if (!s) return false; s[1] ? answer(s[1], s[2], el) : restart(s[2]); return true; };
   const run = async c => { const el = await type(c.run); if (el) answer(c.out, c.say, el); };
   const surprise = async () => { const text = fun[nextFun++ % fun.length], el = await type(text); if (el) secret(text, el); };
@@ -102,7 +107,7 @@
     if (pop.open) return;
     pop.append(desk); pop.showModal(); fit(); history.pushState({ pop: 1 }, "");
   }
-  function shut() { turn++; desk.hidden = true; for (const k in buttons) buttons[k].setAttribute("aria-pressed", "false"); }
+  function shut() { turn++; window.sound?.stop(); desk.hidden = true; for (const k in buttons) buttons[k].setAttribute("aria-pressed", "false"); }
   pop.addEventListener("close", () => {
     home.append(desk); shut();
     if (history.state?.pop) history.back();
@@ -115,7 +120,7 @@
   $("tty").onclick = e => { if (!e.target.closest(".tty-bar") && !String(getSelection())) input.focus(); };
   pop.onclick = e => { if (e.target === pop) pop.close(); };
   async function connect(id) {
-    now = devices[id]; for (const k in buttons) buttons[k].setAttribute("aria-pressed", k === id);
+    now = devices[id]; showSound(); sfx("dive"); for (const k in buttons) buttons[k].setAttribute("aria-pressed", k === id);
     $("prompt").textContent = now.prompt.trim(); input.disabled = false; desk.hidden = false; screen.replaceChildren(); say.textContent = "";
     tries.replaceChildren(...now.commands.map(c => chip(c.run.length > 34 ? c.run.split(" ")[0] : c.run, () => run(c))), chip("surprise me", surprise)); tries.scrollLeft = 0;
     $("d-name").textContent = now.ip ? now.ip + " - SSH" : "adil-mir - Terminal"; tty.classList.add("busy");
@@ -123,6 +128,7 @@
     // Log in first, as on a real device
     const mine = ++turn;
     if (now.ip) for (const text of ["login as: admin", `admin@${now.ip}'s password:`, ""]) { line(text, text ? "b" : "span"); await wait(450); if (mine !== turn) return; }
+    if (now.ip && !calm) sfx("pop");
     run(now.commands[0]);
   }
   $("tty").onsubmit = e => {
@@ -131,7 +137,7 @@
     const [el] = asked(text);
     if (c) return answer(c.out, c.say, el); if (secret(text, el)) return;
     if (/^(help|\?)$/i.test(text)) return answer(now.commands.map(x => x.run).join("\n") + "\nclear\n\nJust for fun:\n" + fun.join(", "), "Short forms work too, like sh ip ro.", el);
-    const other = Object.values(devices).find(d => d !== now && find(d.commands, text));
+    sfx("wrong"); const other = Object.values(devices).find(d => d !== now && find(d.commands, text));
     answer(/^sh?o?w?$/i.test(text) ? "% Incomplete command." : "% Invalid input detected.", other ? `That one works on: ${other.name}.` : "Type help to see what works here.", el);
   };
   for (const id of ["laptop", "firewall", "router", "switch", "dns", "vpn"]) { const b = document.createElement("button"); b.type = "button"; b.className = "device"; b.setAttribute("aria-pressed", "false"); b.innerHTML = icon(devices[id].picture) + `<span>${devices[id].name}</span>`; b.onclick = () => connect(id); $("devices").append(b); buttons[id] = b; }
