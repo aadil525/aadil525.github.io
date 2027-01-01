@@ -38,7 +38,8 @@
   function steady(change) {
     const spot = scrollY > 80 && document.elementsFromPoint(innerWidth / 2, innerHeight * .4).find(el => el.closest("main") && el.matches("p, li, h1, h2, h3, dt, dd, a, article, section, .rows > div")), before = spot && spot.getBoundingClientRect().top;
     change();
-    if (spot) scrollBy({ top: spot.getBoundingClientRect().top - before, behavior: "instant" });
+    const moved = spot ? spot.getBoundingClientRect().top - before : 0;
+    if (Math.abs(moved) > 1) scrollBy({ top: moved, behavior: "instant" }); // otherwise leave a scroll in progress alone
   }
   let fading = false;
   // Everything stays in view while the colours melt. Nothing moves or hides: every look keeps the same lettering and sizes.
@@ -47,17 +48,14 @@
     fading = true; root.classList.add("melt"); await wait(60);
     steady(() => dress(key)); await wait(MELT + 200); root.classList.remove("melt"); fading = false; dressed = performance.now();
   }
-  // A look only changes while the visitor is resting on Home. It holds in the other sections, in the terminal and every
-  // pop-up, while something is typed, while the engineer runs to a device, and when the page is not in front.
-  const home = () => document.getElementById("home").getBoundingClientRect().bottom > innerHeight * .45;
-  const away = () => !home() || document.hidden || document.querySelector("dialog[open]") || document.activeElement?.matches("input, textarea, select") || document.querySelector(".roam:not(.under) > .runner:not([hidden])");
-  const REST = 3000, LEAST = 10000; // quiet time on Home before a change, and the shortest time any look stays
-  let stirred = 0, dressed = performance.now(), ready = null;
-  for (const kind of ["scroll", "pointerdown", "keydown", "touchmove"]) addEventListener(kind, () => stirred = performance.now(), { passive: true });
+  // Only the terminal holds a look: while it is open, and while the engineer runs to a device to open it.
+  // (Nothing changes in a tab that is out of sight either.)
+  const away = () => document.hidden || document.getElementById("ssh").open || document.querySelector(".roam:not(.under) > .runner:not([hidden])");
+  const LEAST = 10000; // the shortest time any look stays
+  let dressed = performance.now(), ready = null;
   function beat() {
     const time = performance.now();
-    if (away()) stirred = time;
-    if (fading || time - stirred < REST) return;
+    if (fading || away()) return;
     // The next wallpaper is drawn a few seconds early, so the change itself has little to do
     const next = due(5);
     if (next !== now && next !== ready) { ready = next; (window.requestIdleCallback || setTimeout)(() => { if (!fading && next !== now) shows[next]?.(); }); return; }
