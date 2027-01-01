@@ -89,10 +89,32 @@
   const run = async c => { const el = await type(c.run); if (el) answer(c.out, c.say, el); };
   const surprise = async () => { const text = fun[nextFun++ % fun.length], el = await type(text); if (el) secret(text, el); };
   const chip = (text, f) => { const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = text; b.onclick = f; return b; };
+  // On a phone the command line opens in a pop-up that fits the screen, so nobody has to scroll to find it
+  const phone = matchMedia("(max-width: 860px), (max-height: 500px)"), pop = $("device-pop"), desk = $("desk"), home = desk.parentNode, view = window.visualViewport;
+  // Keeps the pop-up inside the part of the screen the phone's keyboard leaves free
+  function fit() {
+    if (!pop.open || (view && view.scale > 1.05)) return;
+    const high = view ? view.height : innerHeight;
+    pop.style.setProperty("--top", (view ? view.offsetTop : 0) + "px"); pop.style.setProperty("--high", high + "px");
+    pop.classList.toggle("short", high < 540);
+  }
+  function openPop(name) {
+    $("d-name").textContent = name; if (pop.open) return;
+    pop.append(desk); pop.showModal(); fit(); history.pushState({ pop: 1 }, "");
+  }
+  pop.addEventListener("close", () => {
+    turn++; home.append(desk); desk.hidden = true; for (const k in buttons) buttons[k].setAttribute("aria-pressed", "false");
+    if (history.state?.pop) history.back();
+  });
+  addEventListener("popstate", () => { if (pop.open) pop.close(); });
+  phone.addEventListener("change", () => { if (pop.open && !phone.matches) pop.close(); });
+  for (const change of ["resize", "scroll"]) view?.addEventListener(change, fit);
+  $("d-shut").onclick = () => pop.close(); pop.onclick = e => { if (e.target === pop) pop.close(); };
   function connect(id) {
     now = devices[id]; for (const k in buttons) buttons[k].setAttribute("aria-pressed", k === id);
-    $("prompt").textContent = now.prompt.trim(); input.disabled = false; $("desk").hidden = false; screen.replaceChildren();
-    tries.replaceChildren(...now.commands.map(c => chip(c.run.length > 34 ? c.run.split(" ")[0] : c.run, () => run(c))), chip("surprise me", surprise));
+    $("prompt").textContent = now.prompt.trim(); input.disabled = false; desk.hidden = false; screen.replaceChildren(); say.textContent = "";
+    tries.replaceChildren(...now.commands.map(c => chip(c.run.length > 34 ? c.run.split(" ")[0] : c.run, () => run(c))), chip("surprise me", surprise)); tries.scrollLeft = 0;
+    if (phone.matches) openPop(now.name);
     run(now.commands[0]);
   }
   $("tty").onsubmit = e => {
