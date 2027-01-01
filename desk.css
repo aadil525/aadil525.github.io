@@ -2,7 +2,7 @@
 html { scroll-behavior: smooth; }
 html:has(dialog[open]) { overflow: hidden; }
 [data-view], .lab { scroll-margin-top: 1.6rem; }
-main { display: flex; flex-direction: column; gap: 9rem; padding-bottom: 7rem; }
+main { display: flex; flex-direction: column; gap: 9rem; padding-bottom: 4rem; }
 main > section.wrap.sheet { position: relative; background: none; border: 0; border-radius: 0; padding: 0; margin-block: 0; }
 
 /* ---------- Notes ---------- */
@@ -429,3 +429,10 @@ dialog .lab { padding: 1.6rem clamp(1.1rem, 3vw, 2.2rem) 1.4rem; }
 /* Contact links with their drawing */
 .links a { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; white-space: nowrap; }
 .links .icon { flex: none; width: 38px; height: 38px; }
+
+/* Room for the floating menu, so the last line is never covered */
+footer.wrap { padding-bottom: 6.5rem; }
+
+/* Menu bar and sound button: soft grey, a little darker than the page */
+.top nav, .sound.corner { --paper: #c0c5c7; background: #c0c5c7; border-color: #a5abae; }
+.top nav a:not([aria-current]):hover, .sound.corner:hover { --paper: #d3d6d7; background: #d3d6d7; }
