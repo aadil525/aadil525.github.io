@@ -1,0 +1,6 @@
+/* Blueprint: an engineer's drawing on soft navy paper, with sand pencil */
+:root { --page: #1d2f43; --bg: #20344a; --sheet: #263c54; --grey: #324a64; --line: #58728c; --edge: #8ba0b4; --text: #e0e7ec; --soft: #b5c3cf; --fault: #e7a294;
+  --accent: #d6c7a1; --accent-soft: #d3c8ab; --ink: #262317; --bar: #2b435d; --bar-line: #617b95; --hover: #324c68; --rim: #c9d6e0; --radius: 0px; }
+:is(.pitch, .map, .facts, .plate, .index a, .services article, .jobs > li, .rows, .contact > .wrap) { outline: 1px solid #47617b; outline-offset: -7px; }
+/* Crop marks at two corners */
+:is(.pitch, .map, .facts, .plate, .index a, .services article, .jobs > li, .rows, .contact > .wrap)::after { inset: -9px; width: auto; height: auto; border-radius: 0; box-shadow: none; pointer-events: none; background: linear-gradient(var(--accent) 0 0) 0 0 / 22px 1.5px, linear-gradient(var(--accent) 0 0) 0 0 / 1.5px 22px, linear-gradient(var(--accent) 0 0) 100% 100% / 22px 1.5px, linear-gradient(var(--accent) 0 0) 100% 100% / 1.5px 22px; background-repeat: no-repeat; }

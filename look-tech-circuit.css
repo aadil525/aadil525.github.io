@@ -1,0 +1,5 @@
+/* Tech circuit: the page lies on a circuit board, copper on dark green */
+:root { --page: #14201c; --bg: #18251f; --sheet: #1f2e28; --grey: #2a3c34; --line: #3a5046; --edge: #738a7f; --text: #dce4dd; --soft: #a8b8ae; --fault: #de9483;
+  --accent: #c79d78; --accent-soft: #c9a88b; --ink: #221a12; --bar: #26372f; --bar-line: #47604f; --hover: #2b3e35; --rim: #c9d2c8; --radius: 8px; }
+:is(.pitch, .map, .facts, .plate, .index a, .services article, .jobs > li, .rows, .contact > .wrap) { outline: 1px dashed #4b6357; outline-offset: -7px; }
+:is(.pitch, .map, .facts, .plate, .index a, .services article, .jobs > li, .rows, .contact > .wrap)::after { inset: -9px auto auto 50%; width: 18px; height: 18px; background: radial-gradient(circle, #0f1815 0 29%, #c79d78 32% 62%, #6d5743 65%); box-shadow: none; }

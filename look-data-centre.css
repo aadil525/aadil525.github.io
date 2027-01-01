@@ -1,0 +1,7 @@
+/* Data centre: a walk between the racks, graphite metal and ice blue */
+:root { --page: #191b1f; --bg: #1f2227; --sheet: #282b31; --grey: #353940; --line: #454a53; --edge: #858c98; --text: #dfe2e6; --soft: #aeb4bd; --fault: #dc9285;
+  --accent: #9db7d3; --accent-soft: #a5bad1; --ink: #17202b; --bar: #30343b; --bar-line: #535963; --hover: #373c44; --rim: #c5ccd6; --radius: 5px; --card: linear-gradient(color-mix(in srgb, var(--sheet) 96%, white), var(--sheet) 30%); }
+/* Rack screws in the four corners */
+:is(.pitch, .map, .facts, .plate, .index a, .services article, .jobs > li, .rows, .contact > .wrap)::after { inset: 7px; width: auto; height: auto; border-radius: 0; box-shadow: none; pointer-events: none; background:
+  radial-gradient(circle at 4px 4px, #6a717c 0 2.6px, #15171a 3px 4px, transparent 4.5px), radial-gradient(circle at calc(100% - 4px) 4px, #6a717c 0 2.6px, #15171a 3px 4px, transparent 4.5px),
+  radial-gradient(circle at 4px calc(100% - 4px), #6a717c 0 2.6px, #15171a 3px 4px, transparent 4.5px), radial-gradient(circle at calc(100% - 4px) calc(100% - 4px), #6a717c 0 2.6px, #15171a 3px 4px, transparent 4.5px); }
