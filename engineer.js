@@ -1,7 +1,7 @@
 // One engineer in a small frame, and everything keeps landing on them.
 // A flip-book at 24 pictures a second. It plays only while it is on the screen, and stands still for people who ask their device for less motion.
 (() => {
-  const box = document.querySelector(".busy");
+  const box = document.querySelector(".workshop");
   if (!box) return;
   const W = 330, FLOOR = 184, SIZE = .78, MID = 160, TINY = .62;
   const star = `<path class="star" d="M0-7l2 5 5 0-4 3 2 5-5-3-5 3 2-5-4-3 5 0z"/>`;

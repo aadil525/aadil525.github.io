@@ -71,7 +71,7 @@ button.card { font: inherit; color: inherit; text-align: left; } button.card:hov
 
 /* The terminal window: title bar, then the screen with the typing line right under the last answer */
 .tty-bar { flex: none; display: flex; align-items: center; gap: 10px; padding-left: 14px; background: #3a4043; font: 500 14px/1 var(--mono); } .tty-bar > span { color: var(--night-soft); } .tty-bar b { flex: 1; min-width: 0; font-weight: 500; }
-.tty-bar button { flex: none; width: 52px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; background: none; color: inherit; } .tty-bar button:hover { background: #4a4e51; } .tty-bar svg { width: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.tty-bar button { flex: none; width: 52px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; background: none; color: inherit; } .tty-bar button { -webkit-tap-highlight-color: transparent; } @media (hover: hover) { .tty-bar button:hover { background: #4a4e51; } } #device-pop:focus { outline: none; } .tty-bar svg { width: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 .tty-bar .sound svg { width: 24px; stroke-width: 2.3; stroke-linejoin: round; } .sound[aria-pressed="true"] .off, .sound[aria-pressed="false"] .waves { display: none; }
 .tty.busy label { visibility: hidden; } .tty.busy #screen > b:last-of-type::after { content: ""; display: inline-block; width: .6em; height: 1.1em; background: var(--night-text); vertical-align: -.2em; }
 
@@ -96,40 +96,40 @@ html:has(#device-pop[open]) { overflow: hidden; }
 .talk { position: absolute; z-index: 1; left: 0; top: 0; width: 408px; min-height: 64px; margin: 0; padding: 8px 18px; display: grid; align-content: center; background: var(--page); border: 2px solid var(--ink); border-radius: var(--r); font-weight: 600; font-size: 17px; line-height: 1.4; } .talk::after { content: ""; position: absolute; right: -10px; bottom: 16px; width: 16px; height: 16px; background: inherit; border: solid var(--ink); border-width: 2px 2px 0 0; transform: skewY(28deg) rotate(45deg); }
 .talk.code { font: 500 15px/1.5 var(--mono); white-space: nowrap; } .talk.quiet { visibility: hidden; } .talk .red { color: var(--fault); } .talk span:empty { display: none; }
 .hero .facts { grid-area: facts; margin-left: 24px; padding: 14px 28px; display: grid; align-content: space-evenly; background: var(--card); border-radius: var(--R); } .hero .facts div { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 12px 0; border-top: 1.5px solid var(--line); } .hero .facts div:first-child { border: 0; }
-.busy { position: relative; width: 330px; justify-self: end; } .busy > svg { overflow: hidden; mask: linear-gradient(90deg, transparent, #000 6%); }
-.busy svg { display: block; width: 100%; fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-.busy .paper, .busy .devices path, .busy .devices circle { fill: var(--card); }
-.busy .solid, .busy .star, .busy .devices .k { fill: var(--ink); }
-.busy .devices :is(.w, .o, .hot, .tick) { fill: none; }
-.busy .devices .w { stroke: var(--card); }
-.busy .hot { stroke: var(--fault); }
-.busy .tick { stroke-width: 4.5; }
-.busy .fine .hot, .busy .bad .tick { display: none; }
-.busy .star { stroke: none; }
-.busy .fat { stroke-width: 8; }
-.busy .pins circle { fill: var(--line); stroke: none; }
-.busy .pins .lit { fill: var(--ink); }
-.busy .lead { stroke-width: 2.4; }
-.busy .flame path { fill: #dfb0a8; stroke: var(--fault); }
-.busy .flame path + path { fill: var(--card); }
-.busy .gas { fill: var(--card); stroke: var(--edge); stroke-width: 1.8; }
-.busy .bolt { stroke-width: 3; }
-.busy .dark { fill: var(--card); stroke: none; }
-.busy .shadow { fill: var(--line); stroke: none; }
-.busy .plain :is(.hot, .tick) { display: none; }
-.busy .alert { fill: var(--fault); font: 800 34px var(--head); text-anchor: middle; }
-.busy .flick { animation: flick .5s steps(1) infinite; }
-.busy .leg { stroke-width: 9.5; }
-.busy .shoe { stroke-width: 6.5; }
-.busy .far:is(.leg, .shoe) { stroke: #6d7275; }
-.busy .arm-edge { stroke-width: 11; }
-.busy .arm-fill { stroke: var(--card); stroke-width: 6; }
-.busy .body-edge { stroke-width: 24; }
-.busy .body-fill { stroke: var(--card); stroke-width: 18.5; }
-.busy .belt, .busy .thick { stroke-width: 5; }
-.busy .rush, .busy .dust { stroke: var(--edge); stroke-width: 2.4; }
+.workshop { position: relative; width: 330px; justify-self: end; } .workshop > svg { overflow: hidden; mask: linear-gradient(90deg, transparent, #000 6%); }
+.workshop svg { display: block; width: 100%; fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.workshop .paper, .workshop .devices path, .workshop .devices circle { fill: var(--card); }
+.workshop .solid, .workshop .star, .workshop .devices .k { fill: var(--ink); }
+.workshop .devices :is(.w, .o, .hot, .tick) { fill: none; }
+.workshop .devices .w { stroke: var(--card); }
+.workshop .hot { stroke: var(--fault); }
+.workshop .tick { stroke-width: 4.5; }
+.workshop .fine .hot, .workshop .bad .tick { display: none; }
+.workshop .star { stroke: none; }
+.workshop .fat { stroke-width: 8; }
+.workshop .pins circle { fill: var(--line); stroke: none; }
+.workshop .pins .lit { fill: var(--ink); }
+.workshop .lead { stroke-width: 2.4; }
+.workshop .flame path { fill: #dfb0a8; stroke: var(--fault); }
+.workshop .flame path + path { fill: var(--card); }
+.workshop .gas { fill: var(--card); stroke: var(--edge); stroke-width: 1.8; }
+.workshop .bolt { stroke-width: 3; }
+.workshop .dark { fill: var(--card); stroke: none; }
+.workshop .shadow { fill: var(--line); stroke: none; }
+.workshop .plain :is(.hot, .tick) { display: none; }
+.workshop .alert { fill: var(--fault); font: 800 34px var(--head); text-anchor: middle; }
+.workshop .flick { animation: flick .5s steps(1) infinite; }
+.workshop .leg { stroke-width: 9.5; }
+.workshop .shoe { stroke-width: 6.5; }
+.workshop .far:is(.leg, .shoe) { stroke: #6d7275; }
+.workshop .arm-edge { stroke-width: 11; }
+.workshop .arm-fill { stroke: var(--card); stroke-width: 6; }
+.workshop .body-edge { stroke-width: 24; }
+.workshop .body-fill { stroke: var(--card); stroke-width: 18.5; }
+.workshop .belt, .workshop .thick { stroke-width: 5; }
+.workshop .rush, .workshop .dust { stroke: var(--edge); stroke-width: 2.4; }
 @keyframes flick { 50% { opacity: .15; } }
 @media (max-width: 1120px) { .hero { grid-template: "scene" auto "pitch" auto "facts" auto / minmax(0, 1fr); } .hero .facts { margin: 24px 0 0; } }
 @media (max-width: 860px) {
-  .scene { grid-template-columns: minmax(0, 1fr) 142px; } .me { width: calc(100% + 14px); margin: 0 0 -4px -14px; } .talk { position: relative; grid-column: 1 / -1; width: 100%; height: 58px; min-height: 0; margin-bottom: 12px; padding: 0 14px; font-size: min(16px, 4.9cqw); } .talk.code { font-size: clamp(10px, (100cqw - 32px) / 23.4, 14px); } .talk::after { right: 62px; bottom: -9px; border-width: 0 2px 2px 0; transform: skewX(20deg) rotate(45deg); } .pitch { padding: 22px 20px 24px; } .pitch .display { font-size: min(36px, 9.7cqw); } .pitch .lead { font-size: 20px; } .busy { width: auto; justify-self: stretch; padding-bottom: 10px; margin-left: -8px; } .hero .facts { padding: 8px 20px; }
+  .scene { grid-template-columns: minmax(0, 1fr) 142px; } .me { width: calc(100% + 14px); margin: 0 0 -4px -14px; } .talk { position: relative; grid-column: 1 / -1; width: 100%; height: 58px; min-height: 0; margin-bottom: 12px; padding: 0 14px; font-size: min(16px, 4.9cqw); } .talk.code { font-size: clamp(10px, (100cqw - 32px) / 23.4, 14px); } .talk::after { right: 62px; bottom: -9px; border-width: 0 2px 2px 0; transform: skewX(20deg) rotate(45deg); } .pitch { padding: 22px 20px 24px; } .pitch .display { font-size: min(36px, 9.7cqw); } .pitch .lead { font-size: 20px; } .workshop { width: auto; justify-self: stretch; padding-bottom: 10px; margin-left: -8px; } .hero .facts { padding: 8px 20px; }
 }
