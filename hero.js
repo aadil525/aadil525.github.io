@@ -31,7 +31,7 @@
         out: "interface: outside\n    current_peer: 198.51.100.8\n    #pkts encaps: 88120, #pkts encrypt: 88120\n    #pkts decaps: 87954, #pkts decrypt: 87954" }] },
     laptop: { name: "Laptop", picture: "laptop", prompt: "adil-mir# ", commands: [
       { run: "show version", say: "That is me. Pick another command to see more.",
-        out: "Adil Mir, network and cloud security engineer\nUptime:    6 years\nRunning:   Cloud Support Engineer, AWS\nPrevious:  Technical Consulting Engineer, Cisco\nLocation:  Bengaluru, India" },
+        out: "Adil Mir, Network and Cloud Security Engineer\nUptime:    6 years\nRunning:   Cloud Support Engineer, AWS\nPrevious:  Technical Consulting Engineer, Cisco\nLocation:  Bengaluru, India" },
       { run: "show experience", say: "The full story is under Experience, further down.",
         out: "2024 - now   Amazon Web Services  Cloud Support Engineer\n2022 - 2024  Cisco Systems        Technical Consulting Engineer\n2020 - 2022  Experis IT           Technical Support Engineer" },
       { run: "show skills", say: "These are what I use most.",
