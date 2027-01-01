@@ -4,7 +4,7 @@
 @font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains-mono.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
 
 /* Soft off-white and greys. The one colour, --fault, always means something is broken. */
-:root { color-scheme: light;
+:root {
   --page: #d3d6d7;
   --bg: #e9eaea;
   --sheet: #f4f4f3;

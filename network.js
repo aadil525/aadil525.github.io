@@ -6,9 +6,7 @@
   const pauseButton = document.getElementById("net-pause");
   const ctx = canvas.getContext("2d");
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const C = {}, LIGHT = { line: "196,200,202", soft: "125,130,133", accent: "60,63,66", warm: "30,32,34", bad: "161,70,60" }, DARK = { line: "104,118,126", soft: "150,162,168", accent: "178,190,196", warm: "226,231,233", bad: "217,147,132" };
-  const tone = () => Object.assign(C, /^(original|classy)$/.test(document.documentElement.dataset.look) ? LIGHT : DARK);
-  tone(); addEventListener("look", tone);
+  const C = { line: "196,200,202", soft: "125,130,133", accent: "60,63,66", warm: "30,32,34", bad: "161,70,60" };
   const COLS = 6, ROWS = 5;
 
   // Same layout every visit
@@ -132,8 +130,8 @@
       const n = nodes[i], x = n.sx + (align === "left" ? -10 : 10);
       ctx.textAlign = align;
       // A thin background outline keeps the word readable over lines
-      ctx.lineWidth = 6; ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue("--sheet"); ctx.strokeText(text, x, n.sy + 31);
-      ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--text"); ctx.fillText(text, x, n.sy + 31);
+      ctx.lineWidth = 6; ctx.strokeStyle = "#f4f4f3"; ctx.strokeText(text, x, n.sy + 31);
+      ctx.fillStyle = "#2b2d2f"; ctx.fillText(text, x, n.sy + 31);
     }
   }
 

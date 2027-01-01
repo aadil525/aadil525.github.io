@@ -1,6 +1,0 @@
-/* Sci-fi: the bridge of a quiet spaceship, warm amber on deep night */
-:root { --page: #12141b; --bg: #191b23; --sheet: #21242d; --grey: #2d313b; --line: #3d414d; --edge: #7e828e; --text: #e0dcd4; --soft: #b0aca6; --fault: #d98d7e;
-  --accent: #cfa679; --accent-soft: #c9a888; --ink: #211a13; --bar: #282b35; --bar-line: #4b4e5a; --hover: #2f323d; --rim: #d3c4b2; --radius: 20px; }
-:is(.pitch, .map, .facts, .plate, .index a, .services article, .jobs > li, .rows, .contact > .wrap) { border-radius: 24px 5px; corner-shape: bevel; box-shadow: inset 3px 0 0 var(--accent), 0 10px 26px rgb(0 0 0 / .28) !important; }
-.top nav, .button, .top nav a, .small, .sound.corner, .whatsapp.corner { border-radius: 12px 3px; corner-shape: bevel; }
-:is(.pitch, .map, .facts, .plate, .index a, .services article, .jobs > li, .rows, .contact > .wrap)::after { inset: 12px 14px auto auto; width: 34px; height: 5px; border-radius: 0; background: repeating-linear-gradient(90deg, var(--accent) 0 7px, transparent 7px 11px); box-shadow: none; opacity: .7; }

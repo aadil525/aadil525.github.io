@@ -1,4 +1,0 @@
-/* Futuristic: a calm control room, blue-grey glass and soft teal */
-:root { --page: #151c23; --bg: #19222a; --sheet: #202b34; --grey: #2b3842; --line: #374854; --edge: #6c808c; --text: #d6dfe4; --soft: #a3b3bd; --fault: #d99384;
-  --accent: #84b6ba; --accent-soft: #93bcc0; --ink: #132024; --bar: #26333d; --bar-line: #40535f; --hover: #2a3843; --rim: #b9cdd2; --radius: 22px; --lift: #2a3843; --card: linear-gradient(165deg, color-mix(in srgb, var(--sheet) 95%, white), var(--sheet) 60%); }
-:is(.pitch, .map, .facts, .plate, .index a, .services article, .jobs > li, .rows, .contact > .wrap)::after { inset: -2px auto auto 50%; translate: -50% 0; width: 64px; height: 3px; border-radius: 3px; background: var(--accent); box-shadow: none; }
