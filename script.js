@@ -4,10 +4,10 @@ const stops = [
    "Capture the traffic, test the route step by step, and find where the delay or packet loss begins."],
   ["The website name does not open, or it sends people to the wrong place.",
    "Check the DNS records and how they are answered, then correct the setup in Route 53."],
-  ["Attackers try to slip harmful code through forms and links, or real visitors get blocked by mistake.",
-   "Write and tune AWS WAF rules that stop the attack and let genuine visitors through."],
   ["A rule blocks something it should allow, or lets through something it should stop.",
    "Trace which rule made the decision, then correct it on AWS Network Firewall or Cisco firewalls."],
+  ["Attackers try to slip harmful code through forms and links, or real visitors get blocked by mistake.",
+   "Write and tune AWS WAF rules that stop the attack and let genuine visitors through."],
   ["Systems inside the cloud cannot reach each other, the office or the internet.",
    "Review the subnets, route tables and VPN links, then fix the path and keep sensitive systems separate."]
 ];
@@ -15,8 +15,8 @@ const stops = [
 // Requests a visitor can send. "stopsAt" is the stop that blocks it, if any.
 const requests = {
   visitor: { stopsAt: null, result: "Delivered. A genuine visitor passes every check and reaches the website." },
-  attack: { stopsAt: 2, result: "Blocked at the web firewall. The form contained database commands, so a rule stopped it." },
-  port: { stopsAt: 3, result: "Blocked at the network firewall. No rule allows traffic on that port, so it goes no further." }
+  attack: { stopsAt: 3, result: "Blocked at the web firewall. The form contained database commands, so a rule stopped it." },
+  port: { stopsAt: 2, result: "Blocked at the network firewall. No rule allows traffic on that port, so it goes no further." }
 };
 
 const path = document.getElementById("path");

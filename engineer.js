@@ -572,10 +572,10 @@
     prop = ""; hold(null); guy.dizzy = 0;
   }
   const reveal = card => { if (!card.classList.contains("loose")) return; card.classList.remove("loose"); card.animate([{ transform: "translateY(-80px) rotate(-9deg) scale(1.12)", opacity: 0 }, { transform: "translateY(6px) rotate(2deg)", opacity: 1, offset: .7 }, { transform: "none", opacity: 1 }], { duration: 330, easing: "ease-out" }); };
-  function* duty() {
+  function* duty(fresh = []) {
     for (const i of [0, 1, 2, 5, 4, 3, 6, 7, 8]) {
       const card = cards[i];
-      if (!card.classList.contains("loose")) continue;
+      if (!fresh.includes(card)) continue;
       reveal(card);
       if (onScreen(card)) { yield* leap(() => perch(card), 24, .2, { s: 1, k: size() }); hit(guy, .25); }
     }
@@ -600,8 +600,9 @@
   function toCards() {
     depart("the problem cards"); place = "cards"; board(layer);
     if (R.y < -30) R.y = -30;
-    start(duty());
-    setTimeout(() => cards.forEach(reveal), 5000); // never leave a card hidden
+    const fresh = cards.filter(card => card.classList.contains("loose")); // he hops across these, on the first visit only
+    start(duty(fresh));
+    cards.forEach((card, i) => setTimeout(reveal, i * 45, card)); // quick deal, while the engineer hops across them
   }
   function watch() {
     const b = section.getBoundingClientRect(), h = innerHeight;
