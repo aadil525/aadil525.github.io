@@ -165,7 +165,7 @@
     // Dealt like a shuffled pack of cards, so repeats stay far apart
     let pack = [];
     const deal = () => {
-      if (!pack.length) pack = Object.keys(ICONS).filter(n => n !== "linkedin" && n !== "call").map(n => [random(), n]).sort((a, b) => a[0] - b[0]).map(p => p[1]);
+      if (!pack.length) pack = Object.keys(ICONS).filter(n => !["linkedin", "call", "whatsapp"].includes(n)).map(n => [random(), n]).sort((a, b) => a[0] - b[0]).map(p => p[1]);
       return pack.pop();
     };
     wall.replaceChildren();

@@ -1,6 +1,7 @@
 // One hand-drawn family, made for this site: wobbly rounded line, one solid part each ("k").
 // The first shape is the body and is filled like paper; "o" marks an open shape with no fill.
 const ICONS = {
+  whatsapp: '<path d="M33 6c15 0 25 11 25 25 0 15-11 26-26 26-5 0-9-1-13-3L6 58l4-13C8 41 7 36 7 32 7 17 18 6 33 6z"/><path d="M23 18l4 0c1 0 2 1 2 2l2 6c0 1 0 2-1 3l-3 3c2 4 5 7 9 9l3-3c1-1 2-2 3-1l6 3c1 1 2 2 1 3-1 5-4 7-8 7-11-1-22-12-23-23 0-5 2-8 5-9z" class="k"/>',
   linkedin: '<path d="M13 8l38-1c4 0 6 2 6 6l1 37c0 5-2 7-6 7l-39 1c-4 0-6-2-6-6L6 15c0-5 2-7 7-7z"/><path d="M16 27l7 0 1 21-8 0zM29 27l7-1 0 3c5-6 14-3 14 6l0 13-7 0 0-11c0-6-7-6-7 0l0 11-7 0z" class="k"/><circle cx="19.500" cy="19" r="3.500" class="k"/>',
   call: '<path d="M14 8l8-1c2 0 3 1 3 3l3 10c0 2 0 3-2 4l-5 4c3 7 8 12 15 16l4-5c1-2 3-2 4-1l10 4c2 1 2 2 2 4l-2 8c-1 2-2 3-4 3C27 57 8 38 8 14c0-3 3-6 6-6z" class="k"/><path class="o" d="M37 8c11 1 18 8 19 19M36 17c6 1 10 5 11 11"/>',
   laptop: '<path d="M13 15c0-3 1-4 4-4l31 1c3 0 4 1 4 4l-1 24-38 1z"/><path d="M5 46l54-1c0 6-2 8-6 8l-41 1c-4 0-7-3-7-8z" class="k"/><path d="M22 21l7 6-7 6M33 34l9-1"/>',
