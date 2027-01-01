@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#d3d6d7">
+<meta name="theme-color" content="#e1e3e3">
 <title>Adil Mir, Network and Cloud Security Engineer</title>
 <meta name="description" content="Adil Mir is a network and cloud security engineer in Bengaluru, working with AWS networking, firewalls, VPN and DNS.">
 <script>
@@ -12,94 +12,81 @@
   history.scrollRestoration = "manual";
   if (location.hash) history.replaceState(null, "", location.pathname);
 </script>
-<link rel="icon" href="icon.svg?v=d34ee1df" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=70c5a700">
-<link rel="stylesheet" href="desk.css?v=f3694642">
+<link rel="icon" href="logo.svg?v=e8b2bbda" type="image/svg+xml">
+<link rel="stylesheet" href="brand.css?v=a83415a1">
+<link rel="stylesheet" href="demos.css?v=9f57ddf4">
+<link rel="stylesheet" href="site.css?v=039db193">
 </head>
 <body>
-<div class="backdrop" id="backdrop" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
-
-<header class="top wrap">
-  <div class="busy"></div>
-  <a class="brand" href="#home">Adil Mir</a>
-  <nav aria-label="Main">
-    <a href="#home" data-icon="laptop">Home</a>
-    <a href="#problems" data-icon="bug">Problems</a>
-    <a href="#services" data-icon="key">Services</a>
-    <a href="#experience" data-icon="chart">Experience</a>
-    <a href="#skills" data-icon="chip">Skills</a>
-    <a href="#contact" data-icon="envelope">Contact</a>
-  </nav>
-</header>
+<header class="top"><div class="bar"><a class="brand" href="#home">Adil Mir</a>
+<nav aria-label="Main"><a href="#home">Home</a><a href="#problems">Problems</a><a href="#services">Services</a><a href="#experience">Experience</a><a href="#skills">Skills</a></nav>
+<a class="btn small contact" href="#contact">Contact</a><button type="button" class="btn small line" id="menu" aria-expanded="false" aria-controls="sheet">Menu</button></div>
+<nav class="sheet-menu" id="sheet" aria-label="Main, phone" hidden></nav></header>
 
 <main id="main">
-
-<section class="hero wrap sheet" id="home" data-view="home">
-  <div class="me" data-figure="half"></div>
-  <div class="pitch">
-    <p class="role">Network and Cloud Security Engineer</p>
-    <h1>Networks break. I find out why.</h1>
-    <p class="intro">Slow, blocked or exposed: I follow the traffic to the real cause and help fix it. Six years of doing exactly that, for customers of AWS and Cisco.</p>
-    <p class="actions">
-      <a class="button" href="mailto:aadilmeer62@gmail.com">Email me</a>
-      <a class="button quiet" href="Adil-Mir-Resume.pdf?v=e6b1bcba" download>Download resume</a>
-    </p>
-  </div>
-  <div class="map" id="map"></div>
+<div id="home">
+<div class="hero">
+  <p class="role">Network and Cloud Security Engineer</p>
+  <h1 class="display">Networks break.<br>I find out why.</h1>
+  <div class="wire" id="wire" aria-hidden="true"></div>
+  <p class="lead">Slow, blocked or exposed: I follow the traffic to the real cause and help fix it. Six years of doing exactly that, for customers of AWS and Cisco.</p>
+  <div class="row"><a class="btn" href="mailto:aadilmeer62@gmail.com">Email me</a><a class="btn line" href="Adil-Mir-Resume.pdf?v=e6b1bcba" download>Download resume</a><button type="button" class="textbtn" id="play">Play: watch the line get fixed</button></div>
+</div>
+<div class="about"><img src="adil-sketch.png" alt="Pencil sketch of Adil">
   <dl class="facts">
     <div><dt>Now</dt><dd>Cloud Support Engineer, AWS</dd></div>
     <div><dt>Before</dt><dd>Technical Consulting Engineer, Cisco</dd></div>
     <div><dt>Recognised as</dt><dd>AWS Subject Matter Expert in Virtual Private Cloud</dd></div>
     <div><dt>Based in</dt><dd>Bengaluru, India</dd></div>
-  </dl>
+  </dl></div>
+<section id="devices-part">
+  <h2 class="h2">Log in to a device</h2>
+  <p style="margin:-8px 0 24px">Choose one to see what an engineer sees. Nothing here is real, so you can't break anything.</p>
+  <div class="devices" id="devices"></div>
+  <div id="desk" hidden><div class="desk"><form class="tty" id="tty"><pre id="screen" role="log" tabindex="0" aria-label="Command line output"></pre><label><span id="prompt" aria-hidden="true"></span><input id="command" type="text" aria-label="Type a command" placeholder="type help" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80" disabled></label></form>
+  <div class="helper"><p id="say" role="status"></p><div id="helper"></div></div></div>
+  <div class="tries" id="tries" role="group" aria-label="Commands to try"></div></div>
 </section>
+</div>
 
-<section class="problems wrap sheet" id="problems" data-view="problems">
-  <header class="plate" data-icon="bug">
-  <h2>Problems I track down</h2>
-  <p class="lead">Common network faults. <span class="point">Hover over one</span><span class="tap">Tap one</span> to see it happen, and how I fix it.</p>
-  </header>
-
-  <nav class="index" aria-label="Problems">
-    <a href="#latency" data-icon="stopwatch"><strong>Latency</strong><span>Everything works, but slowly.</span></a>
-    <a href="#packet-loss" data-icon="broken"><strong>Packet loss</strong><span>Pieces go missing on the way.</span></a>
-    <a href="#routing" data-icon="route"><strong>Routing</strong><span>Traffic cannot find its road.</span></a>
-    <a href="#dns" data-icon="book"><strong>DNS</strong><span>The name leads to the wrong door.</span></a>
-    <a href="#vpn" data-icon="tunnel"><strong>VPN</strong><span>The private tunnel will not open.</span></a>
-    <a href="#firewall-rules" data-icon="firewall"><strong>Firewall rules</strong><span>The wrong people get blocked.</span></a>
-    <a href="#web-attacks" data-icon="attacker"><strong>Web attacks</strong><span>Someone types code into a form.</span></a>
-    <a href="#monitoring" data-icon="bell"><strong>Monitoring</strong><span>The alarm cries wolf, or sleeps.</span></a>
-    <a href="#journey" data-icon="globe"><strong>Whole journey</strong><span>Follow one visit from start to finish.</span></a>
-  </nav>
-
-</section>
-
-<section class="wrap sheet" id="services" data-view="services">
-  <header class="plate" data-icon="key">
-  <h2>How I can help</h2>
-  <p class="lead">From a first design to the fault that keeps coming back.</p>
-  </header>
-  <div class="services">
-    <article data-icon="route"><h3>Cloud network design</h3><p>Plan an AWS private network with the right subnets, routes and separation between systems.</p></article>
-    <article data-icon="firewall"><h3>Firewall setup and repair</h3><p>Write, review and troubleshoot rules on AWS Network Firewall, Cisco ASA and Cisco Firepower.</p></article>
-    <article data-icon="shield"><h3>Website protection</h3><p>Set up AWS WAF rules that block common attacks such as SQL injection and cross-site scripting.</p></article>
-    <article data-icon="tunnel"><h3>Secure connections</h3><p>Build and fix VPN links between offices, data centres and the cloud.</p></article>
-    <article data-icon="stopwatch"><h3>Slow or failing networks</h3><p>Find the root cause of delays, packet loss, routing faults and DNS problems.</p></article>
-    <article data-icon="chart"><h3>Monitoring and automation</h3><p>Create CloudWatch alarms and dashboards, and Python scripts for repeated network tasks.</p></article>
-    <article data-icon="terminal"><h3>Training and mentoring</h3><p>Explain firewalls and cloud networking to engineers in clear, practical sessions.</p></article>
+<section id="problems">
+  <h2 class="h2">Problems I track down</h2>
+  <p style="margin:-8px 0 24px">Common network faults. Choose one to see it happen, and how I fix it.</p>
+  <div class="cards problems">
+    <button type="button" class="card" data-problem="latency" data-icon="stopwatch" aria-haspopup="dialog"><strong class="h3">Latency</strong><span>Everything works, but slowly.</span></button>
+    <button type="button" class="card" data-problem="loss" data-icon="broken" aria-haspopup="dialog"><strong class="h3">Packet loss</strong><span>Pieces go missing on the way.</span></button>
+    <button type="button" class="card" data-problem="routing" data-icon="route" aria-haspopup="dialog"><strong class="h3">Routing</strong><span>Traffic cannot find its road.</span></button>
+    <button type="button" class="card" data-problem="dns" data-icon="book" aria-haspopup="dialog"><strong class="h3">DNS</strong><span>The name leads to the wrong door.</span></button>
+    <button type="button" class="card" data-problem="vpn" data-icon="tunnel" aria-haspopup="dialog"><strong class="h3">VPN</strong><span>The private tunnel will not open.</span></button>
+    <button type="button" class="card" data-problem="rules" data-icon="firewall" aria-haspopup="dialog"><strong class="h3">Firewall rules</strong><span>The wrong people get blocked.</span></button>
+    <button type="button" class="card" data-problem="waf" data-icon="bug" aria-haspopup="dialog"><strong class="h3">Web attacks</strong><span>Someone types code into a form.</span></button>
+    <button type="button" class="card" data-problem="alarm" data-icon="bell" aria-haspopup="dialog"><strong class="h3">Monitoring</strong><span>The alarm cries wolf, or sleeps.</span></button>
+    <button type="button" class="card" data-problem="journey" data-icon="globe" aria-haspopup="dialog"><strong class="h3">Whole journey</strong><span>Follow one visit from start to finish.</span></button>
   </div>
 </section>
 
-<section class="wrap sheet" id="experience" data-view="experience">
-  <header class="plate" data-icon="chart">
-  <h2>Experience</h2>
-  </header>
+<section id="services">
+  <h2 class="h2">How I can help</h2>
+  <p style="margin:-8px 0 24px">From a first design to the fault that keeps coming back.</p>
+  <div class="services">
+    <div data-icon="route"><h3 class="h3">Cloud network design</h3><p>Plan an AWS private network with the right subnets, routes and separation between systems.</p></div>
+    <div data-icon="firewall"><h3 class="h3">Firewall setup and repair</h3><p>Write, review and troubleshoot rules on AWS Network Firewall, Cisco ASA and Cisco Firepower.</p></div>
+    <div data-icon="magnifier"><h3 class="h3">Website protection</h3><p>Set up AWS WAF rules that block common attacks such as SQL injection and cross-site scripting.</p></div>
+    <div data-icon="tunnel"><h3 class="h3">Secure connections</h3><p>Build and fix VPN links between offices, data centres and the cloud.</p></div>
+    <div data-icon="stopwatch"><h3 class="h3">Slow or failing networks</h3><p>Find the root cause of delays, packet loss, routing faults and DNS problems.</p></div>
+    <div data-icon="chart"><h3 class="h3">Monitoring and automation</h3><p>Create CloudWatch alarms and dashboards, and Python scripts for repeated network tasks.</p></div>
+    <div data-icon="book"><h3 class="h3">Training and mentoring</h3><p>Explain firewalls and cloud networking to engineers in clear, practical sessions.</p></div>
+  </div>
+</section>
+
+<section id="experience">
+  <h2 class="h2">Experience</h2>
   <ol class="jobs">
-    <li>
+    <li class="job">
       <p class="when">Mar 2024 to now</p>
       <div>
-        <h3>Cloud Support Engineer</h3>
+        <h3 class="h3">Cloud Support Engineer</h3>
         <p class="where">Amazon Web Services, Bengaluru</p>
         <ul>
           <li><strong>Live customer issues:</strong> I find out why traffic isn't reaching a customer's network, website or application. This covers VPC routing, VPN, Direct Connect, Transit Gateway and Route 53.</li>
@@ -111,10 +98,10 @@
         <p class="award">VPC Subject Matter Expert, 2026<br>Customer Obsession Hero Award, 2025</p>
       </div>
     </li>
-    <li>
+    <li class="job">
       <p class="when">Jun 2022 to Mar 2024</p>
       <div>
-        <h3>Technical Consulting Engineer, Security</h3>
+        <h3 class="h3">Technical Consulting Engineer, Security</h3>
         <p class="where">Cisco Systems, Bengaluru</p>
         <ul>
           <li><strong>Firewall escalations:</strong> I took on difficult cases passed up by other engineers, as a Subject Matter Expert.</li>
@@ -124,10 +111,10 @@
         </ul>
       </div>
     </li>
-    <li>
+    <li class="job">
       <p class="when">Dec 2020 to Jun 2022</p>
       <div>
-        <h3>Technical Support Engineer</h3>
+        <h3 class="h3">Technical Support Engineer</h3>
         <p class="where">Experis IT, on contract supporting Cisco firewalls</p>
         <ul>
           <li><strong>Customer support:</strong> I supported companies using Cisco ASA 5500 and Firepower 1000, 2100, 4100 and 9000 firewalls.</li>
@@ -138,12 +125,9 @@
     </li>
   </ol>
 </section>
-
-<section class="wrap sheet" id="skills" data-view="skills">
-  <header class="plate" data-icon="chip">
-  <h2>Skills</h2>
-  </header>
-  <dl class="rows">
+<section id="skills">
+  <h2 class="h2">Skills</h2>
+  <dl class="facts rows">
     <div><dt>Cloud</dt><dd>AWS, VPC, Transit Gateway, PrivateLink, Site-to-Site VPN, Direct Connect, Elastic Load Balancing, Route 53, AWS WAF, AWS Shield, AWS Network Firewall, AWS Firewall Manager, CloudWatch, IAM</dd></div>
     <div><dt>Network security</dt><dd>Cisco ASA, Firepower Threat Defense, Firepower Management Center, intrusion detection and prevention, IPsec VPN, TLS/SSL, AAA, RADIUS, TACACS, access control lists, URL filtering, malware analysis</dd></div>
     <div><dt>Routing and switching</dt><dd>TCP/IP, BGP, OSPF, EIGRP, MPLS, VRF, NAT, DNS, DHCP, VLAN, SNMP, NetFlow</dd></div>
@@ -152,12 +136,9 @@
     <div><dt>Automation</dt><dd>Terraform, Infrastructure as Code, Python, REST API, Linux</dd></div>
   </dl>
 </section>
-
-<section class="wrap sheet" id="certificates" data-view="skills">
-  <header class="plate" data-icon="shield">
-  <h2>Certificates and education</h2>
-  </header>
-  <dl class="rows certs">
+<section id="certificates">
+  <h2 class="h2">Certificates and education</h2>
+  <dl class="facts wide rows certs">
     <div><dt>AWS Certified CloudOps Engineer, Associate</dt><dd>Nov 2026 to Nov 2029</dd></div>
     <div><dt>AWS Certified AI Practitioner</dt><dd>Aug 2025 to Aug 2028</dd></div>
     <div><dt>AWS Certified Solutions Architect, Associate</dt><dd>May 2024 to May 2027</dd></div>
@@ -167,282 +148,43 @@
   </dl>
 </section>
 
-<section class="contact wrap sheet" id="contact" data-view="contact">
-  <div class="wrap">
-    <div class="contact-art" aria-hidden="true"><span data-icon="envelope"></span><span data-icon="rj45"></span><span data-icon="laptop"></span></div>
-    <h2>Something broken? Or a role to fill?</h2>
-    <p class="lead">Tell me what is happening and what you have tried so far.</p>
-    <p class="links">
-      <a href="mailto:aadilmeer62@gmail.com" data-icon="envelope">Email</a>
-      <a href="tel:+916005780239" data-icon="call">+91 6005780239</a>
-      <a href="https://www.linkedin.com/in/adilayubmir" rel="noopener" data-icon="linkedin">LinkedIn</a>
-    </p>
+<section id="contact">
+  <h2 class="h2">Something broken? Or a role to fill?</h2>
+  <p>Tell me what is happening and what you have tried so far.</p>
+  <div class="cards contact-cards">
+    <a class="card" href="mailto:aadilmeer62@gmail.com" data-icon="envelope"><strong class="h3">Email</strong><span class="meta">aadilmeer62@gmail.com</span></a>
+    <a class="card" href="tel:+916005780239" data-icon="call"><strong class="h3">Phone</strong><span class="meta">+91 6005780239</span></a>
+    <a class="card" href="https://www.linkedin.com/in/adilayubmir" rel="noopener" data-icon="linkedin"><strong class="h3">LinkedIn</strong><span class="meta">adilayubmir</span></a>
   </div>
+  <div id="message"><div class="field"><label for="wa-text"><b>Or message me on WhatsApp</b></label><textarea class="input" id="wa-text" rows="3" maxlength="500">Hey Adil, I saw your website and I would like to connect.</textarea></div>
+  <div class="row" style="margin-top:18px"><a class="btn line" id="wa-send" href="https://wa.me/916005780239" target="_blank" rel="noopener">Continue in WhatsApp</a></div></div>
 </section>
 
-<section class="wrap sheet" id="privacy" data-view="contact">
-  <header class="plate" data-icon="lock">
-  <h2>Privacy</h2>
-  <p class="lead">I count visits, but I can't see who you are.</p>
-  </header>
-  <dl class="rows">
+<section id="privacy">
+  <h2 class="h2">Privacy</h2>
+  <p style="margin:-8px 0 24px">I count visits, but I can't see who you are.</p>
+  <dl class="facts">
     <div><dt>Visitor count</dt><dd>A small counter called GoatCounter notes the page opened, the site you came from, your browser, device type, screen size and rough location. It does not give me your name or IP address. There are no accounts and no adverts.</dd></div>
-    <div><dt>Cookies</dt><dd>None. If you change the sound setting, your own browser remembers that choice. It is never sent to me.</dd></div>
+    <div><dt>Cookies</dt><dd>None. This site saves nothing in your browser.</dd></div>
     <div><dt>What you type</dt><dd>Anything you type in the demos or the command line stays in your browser. It is not sent or saved.</dd></div>
     <div><dt>If you contact me</dt><dd>I use your details only to reply to you. LinkedIn, WhatsApp and your email or phone provider have their own privacy rules.</dd></div>
   </dl>
 </section>
-
 </main>
 
-<footer class="wrap"><span>This is my personal website. It does not represent AWS, Cisco or any other employer. <a href="#privacy">Privacy</a></span><span>Your local time: <strong class="local-time"></strong></span></footer>
+<footer class="foot"><a class="brand" href="#home">Adil Mir</a>
+<div><a href="#problems">Problems</a><a href="#services">Services</a><a href="#experience">Experience</a><a href="#skills">Skills</a></div>
+<div><a href="#contact">Contact</a><a href="https://www.linkedin.com/in/adilayubmir" rel="noopener">LinkedIn</a><a href="#privacy">Privacy</a></div>
+<small>This is my personal website. It does not represent AWS, Cisco or any other employer.<br><br>Your local time: <span id="time"></span></small></footer>
 
-<a class="whatsapp corner" href="https://wa.me/916005780239" target="_blank" rel="noopener" aria-label="Message me on WhatsApp" data-icon="whatsapp"><span>WhatsApp</span></a>
-<div id="wa" class="wa" popover role="dialog" aria-label="Message me on WhatsApp">
-  <button type="button" class="shut" aria-label="Close">&times;</button>
-  <p class="wa-time" data-icon="stopwatch"><span>Your local time<strong class="local-time"></strong></span></p>
-  <label for="wa-text">Your message</label>
-  <div class="wa-write"><textarea id="wa-text" rows="3" maxlength="500">Hey Adil, I saw your website and I would like to connect.</textarea>
-  <a id="wa-send" href="https://wa.me/916005780239" target="_blank" rel="noopener" aria-label="Send on WhatsApp" title="Send on WhatsApp" data-icon="send"></a></div>
-</div>
-<button type="button" class="sound corner" aria-label="Sound"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 12.500c2 0 4 .2 6 0l7-6c.3 6 .2 13 0 19l-7-5.500c-2-.2-4 0-6 0-.3-2.500-.2-5 0-7.500z"/><path class="waves" d="M22 12c1.800 2.300 1.900 5.500 0 8M25.500 9c3.300 4 3.400 10 0 14"/><path class="off" d="M23 13l6 6.500M29 13l-6 6.500"/></svg><span></span></button>
-
-<dialog id="ssh" class="ssh">
-  <div class="bar"><span class="mark" aria-hidden="true">&gt;_</span><span class="title" id="ssh-title"></span><button type="button" class="sound" aria-label="Sound"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 12.500c2 0 4 .2 6 0l7-6c.3 6 .2 13 0 19l-7-5.500c-2-.2-4 0-6 0-.3-2.500-.2-5 0-7.500z"/><path class="waves" d="M22 12c1.800 2.300 1.900 5.500 0 8M25.500 9c3.300 4 3.400 10 0 14"/><path class="off" d="M23 13l6 6.500M29 13l-6 6.500"/></svg></button><span class="deco" aria-hidden="true"><i></i><i></i></span><button type="button" class="close" aria-label="Close"></button></div>
-  <div class="tabs" id="tabs"></div>
-  <form class="tty" id="tty">
-    <pre id="screen" role="log" tabindex="0" autofocus aria-label="Command line output"></pre>
-    <div class="tries" id="tries"></div>
-    <label><span id="prompt" aria-hidden="true"></span><input id="command" type="text" aria-label="Type a command" placeholder="Your turn: type help" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80"></label>
-  </form>
-  <div class="crew"><p class="bubble" id="bubble" role="status" hidden></p><div class="typist" id="typist"></div></div>
+<dialog class="dialog" id="problem" aria-labelledby="p-name">
+  <div class="pop-head"><h2 class="h2" id="p-name"></h2><button type="button" class="btn small line" id="p-shut">Close</button></div>
+  <div class="pop-body"><p id="p-what"></p><div id="p-demo"></div><div class="note"><b id="p-how"></b><span id="p-steps"></span></div><p class="small" id="p-tools"></p></div>
 </dialog>
-
-<dialog id="demo" tabindex="-1">
-  <button type="button" class="small close" aria-label="Close"><span>Close</span></button>
-  <article class="lab" id="latency" data-title="Latency">
-    <div class="about">
-        <h3>Latency</h3>
-        <p>Everything works, but it feels slow. The delay often starts at one place on the route, and every step after it is slow too.</p>
-        <p class="how"><strong>How I find it</strong>Measure each step of the route, then look for the first one where the time jumps and stays high.</p>
-        <p class="how"><strong>Tools</strong>MTR, traceroute, Wireshark, CloudWatch</p>
-    </div>
-    <div class="demo">
-        <p class="ask">Choose a place to slow it down.</p>
-        <div class="scene" id="hill">
-          <svg class="lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path id="hill-fill"/><path id="hill-line"/></svg>
-          <span id="ping-ball" aria-hidden="true"></span>
-        </div>
-        <p class="result" id="hops-result" role="status"></p>
-        <button type="button" class="small go" id="ping">Send a ping</button>
-    </div>
-  </article>
-
-  <article class="lab" id="packet-loss" data-title="Packet loss">
-    <div class="about">
-        <h3>Packet loss</h3>
-        <p>Data travels in small pieces called packets. When some go missing, calls break up and pages stall while the pieces are sent again.</p>
-        <p class="how"><strong>How I find it</strong>Capture traffic at both ends and compare. Whatever left one side but never reached the other shows where it was lost.</p>
-        <p class="how"><strong>Tools</strong>tcpdump, Wireshark, MTR</p>
-    </div>
-    <div class="demo">
-        <form id="loss-form">
-          <label class="ask" for="message">Send a message over a bad cable.</label>
-          <div class="compose"><input type="text" id="message" value="Can you hear me now" maxlength="24" autocomplete="off"><button class="small go">Send</button></div>
-          <div class="controls">
-            <label>Packets lost: <output id="loss-value" for="loss"></output><input type="range" id="loss" min="0" max="60" step="5" value="25"></label>
-            <label class="check"><input type="checkbox" id="resend"> Send lost ones again</label>
-          </div>
-        </form>
-        <div class="scene" id="lane" aria-hidden="true">
-          <div class="actor" data-icon="laptop" style="left:8%;top:50%">You</div>
-          <div class="actor" data-icon="phone" style="left:92%;top:50%">Friend</div>
-        </div>
-        <div class="got" id="got" role="img"></div>
-        <p class="result" id="loss-result" role="status"></p>
-    </div>
-  </article>
-
-  <article class="lab" id="routing" data-title="Routing">
-    <div class="about">
-        <h3>Routing</h3>
-        <p>Routing decides which way traffic goes. When a point fails, a healthy network finds another way. A badly planned one simply stops.</p>
-        <p class="how"><strong>How I find it</strong>Follow the route tables from one end to the other and find where the path is missing or points the wrong way.</p>
-        <p class="how"><strong>Works with</strong>VPC route tables, BGP, OSPF, EIGRP</p>
-    </div>
-    <div class="demo">
-  <div class="net">
-    <canvas id="net" role="img" aria-label="A live network carrying traffic from a visitor to a website. When a point breaks, traffic finds another way."></canvas>
-    <p class="net-status" id="net-status" role="status">Click any point to break it. Watch the traffic find another way.</p>
-    <p class="net-controls">
-      <button type="button" class="small" id="net-break">Break a point</button>
-      <button type="button" class="small" id="net-repair">Repair all</button>
-      <button type="button" class="small" id="net-pause" aria-pressed="false">Pause</button>
-    </p>
-  </div>
-    </div>
-  </article>
-
-  <article class="lab" id="dns" data-title="DNS">
-    <div class="about">
-        <h3>DNS</h3>
-        <p>DNS turns a website name into an address. If the record is wrong or missing, the site looks down even when it is running well.</p>
-        <p class="how"><strong>How I find it</strong>Ask the DNS servers directly, compare their answer with the real address, then correct the record.</p>
-        <p class="how"><strong>Tools</strong>dig, Route 53</p>
-    </div>
-    <div class="demo">
-        <div class="choices" role="group" aria-label="DNS record">
-          <button type="button" class="small" data-dns="good">Correct record</button>
-          <button type="button" class="small" data-dns="wrong">Wrong address</button>
-          <button type="button" class="small" data-dns="missing">Missing record</button>
-        </div>
-        <div class="scene" id="dns-scene" aria-hidden="true">
-          <svg class="lines" viewBox="0 0 100 100" preserveAspectRatio="none"><path class="to-book" d="M10 44H44"/><path class="to-shop" d="M44 44L86 24"/><path class="to-old" d="M44 44L86 72"/></svg>
-          <div class="actor" data-icon="laptop" style="left:10%;top:50%">Visitor</div>
-          <div class="actor" data-icon="book" style="left:44%;top:50%">DNS</div>
-          <div class="actor" data-icon="server" style="left:86%;top:25%">The shop</div>
-          <div class="actor is-old" data-icon="broken" style="left:86%;top:76%">Old address</div>
-          <div id="dns-visitor" data-icon="envelope"></div>
-        </div>
-        <pre class="terminal" id="dns-answer" tabindex="0" aria-label="Answer from the DNS server"></pre>
-        <p class="result" id="dns-result" role="status"></p>
-    </div>
-  </article>
-
-  <article class="lab" id="vpn" data-title="VPN">
-    <div class="about">
-        <h3>VPN</h3>
-        <p>A VPN is a private tunnel between two networks. Both ends must agree on the same settings, or the tunnel never comes up.</p>
-        <p class="how"><strong>How I find it</strong>Compare the settings on both ends, read the negotiation logs, and find the first thing they disagree on.</p>
-        <p class="how"><strong>Works with</strong>IPsec, AWS VPN, Cisco ASA and Firepower</p>
-    </div>
-    <div class="demo">
-        <p class="ask">Make both ends match.</p>
-        <form class="tunnel" id="tunnel">
-          <fieldset><legend>Office</legend>
-            <label>Encryption <select name="enc"><option>AES-256</option><option>AES-128</option></select></label>
-            <label>Key group <select name="group"><option>Group 14</option><option>Group 20</option></select></label>
-            <label>Shared key <select name="key"><option>Key A</option><option>Key B</option></select></label>
-          </fieldset>
-          <div class="pipe" aria-hidden="true" data-icon="envelope"></div>
-          <fieldset><legend>Cloud</legend>
-            <label>Encryption <select name="enc"><option>AES-256</option><option selected>AES-128</option></select></label>
-            <label>Key group <select name="group"><option>Group 14</option><option>Group 20</option></select></label>
-            <label>Shared key <select name="key"><option>Key A</option><option>Key B</option></select></label>
-          </fieldset>
-        </form>
-        <p class="result" id="tunnel-result" role="status"></p>
-    </div>
-  </article>
-
-  <article class="lab" id="firewall-rules" data-title="Firewall rules">
-    <div class="about">
-        <h3>Firewall rules</h3>
-        <p>Many firewalls read rules from the top and stop at the first match. One rule in the wrong place can block the whole business.</p>
-        <p class="how"><strong>How I find it</strong>Trace a test packet, see which rule catches it, then correct the order or the rule.</p>
-        <p class="how"><strong>Works with</strong>Cisco ASA, Firepower, AWS Network Firewall</p>
-    </div>
-    <div class="demo">
-        <p class="ask">Email is blocked. Reorder the rules.</p>
-        <ol class="rules" id="rules"></ol>
-        <div class="scene gate" id="gate"><span class="wall" aria-hidden="true"></span></div>
-        <p class="result" id="rules-result" role="status"></p>
-    </div>
-  </article>
-
-  <article class="lab" id="web-attacks" data-title="Web attacks">
-    <div class="about">
-        <h3>Web attacks</h3>
-        <p>Attackers type code into search boxes and forms, hoping the website will run it. A web firewall reads the text first.</p>
-        <p class="how"><strong>What I do</strong>Write rules that catch SQL injection and cross-site scripting, then tune them so real customers are not blocked.</p>
-        <p class="how"><strong>Works with</strong>AWS WAF</p>
-    </div>
-    <div class="demo">
-        <label class="ask" for="waf-text">Type in the search box, or try an example.</label>
-        <input type="text" id="waf-text" value="' OR 1=1 --" autocomplete="off" spellcheck="false" maxlength="120">
-        <div class="choices">
-          <button type="button" class="small" data-waf="blue running shoes">Normal search</button>
-          <button type="button" class="small" data-waf="' OR 1=1 --">Database attack</button>
-          <button type="button" class="small" data-waf="&lt;script&gt;steal()&lt;/script&gt;">Script attack</button>
-        </div>
-        <div class="inspected" data-icon="magnifier"><span id="waf-seen"></span><span class="stamp" id="waf-stamp" aria-hidden="true"></span></div>
-        <p class="result" id="waf-result" role="status"></p>
-    </div>
-  </article>
-
-  <article class="lab" id="monitoring" data-title="Monitoring">
-    <div class="about">
-        <h3>Monitoring</h3>
-        <p>A good alarm tells you about real trouble before customers do. Set it too low and it cries wolf. Set it too high and it stays silent.</p>
-        <p class="how"><strong>What I do</strong>Study normal behaviour, then set alarms and dashboards that point to real problems.</p>
-        <p class="how"><strong>Tools</strong>CloudWatch, SNMP, NetFlow</p>
-    </div>
-    <div class="demo">
-        <label class="ask" for="alarm">Alarm when response time passes <output id="alarm-value" for="alarm">50 ms</output></label>
-        <input type="range" id="alarm" min="30" max="210" step="5" value="50">
-        <div class="scene watch"><div>
-        <svg class="chart" id="chart" viewBox="0 0 600 220" preserveAspectRatio="none" role="img" aria-label="Response time over three hours, with one real incident"></svg>
-        <p class="axis"><span>9:00</span><span>10:30</span><span>12:00</span></p>
-        </div><div id="bell" data-icon="bell" aria-hidden="true"><span id="bell-word"></span></div></div>
-        <p class="result" id="alarm-result" role="status"></p>
-    </div>
-  </article>
-
-  <article class="lab full" id="journey" data-title="Whole journey">
-    <div>
-      <h3>The whole journey</h3>
-      <p>Every visit passes through these five places. Send a request to see how far it gets, or choose a place to see what goes wrong there.</p>
-    <div class="send" role="group" aria-label="Send a request">
-      <span>Send a request:</span>
-      <button type="button" class="small" data-send="visitor">A normal visitor</button>
-      <button type="button" class="small" data-send="attack">An attack hidden in a form</button>
-      <button type="button" class="small" data-send="port">Traffic on a closed port</button>
-    </div>
-
-    <div class="path" id="path">
-      <span class="packet" aria-hidden="true"></span>
-      <button type="button" class="stop" aria-pressed="true" aria-controls="path-detail">
-        <span class="node" data-icon="globe"></span>
-        <span class="name">Internet</span>
-      </button>
-      <button type="button" class="stop" aria-pressed="false" aria-controls="path-detail">
-        <span class="node" data-icon="book"></span>
-        <span class="name">DNS</span>
-      </button>
-      <button type="button" class="stop" aria-pressed="false" aria-controls="path-detail">
-        <span class="node" data-icon="firewall"></span>
-        <span class="name">Network firewall</span>
-      </button>
-      <button type="button" class="stop" aria-pressed="false" aria-controls="path-detail">
-        <span class="node" data-icon="shield"></span>
-        <span class="name">Web firewall</span>
-      </button>
-      <button type="button" class="stop" aria-pressed="false" aria-controls="path-detail">
-        <span class="node" data-icon="cloud"></span>
-        <span class="name">Private network</span>
-      </button>
-    </div>
-
-    <p class="trace" id="trace" role="status"></p>
-
-    <div class="detail" id="path-detail" aria-live="polite">
-      <div><h4>What goes wrong</h4><p id="wrong">Pages load slowly, or the connection drops for some people and not for others.</p></div>
-      <div><h4>What I do</h4><p id="fix">Capture the traffic, test the route step by step, and find where the delay or packet loss begins.</p></div>
-    </div>
-    </div>
-  </article>
-</dialog>
-
 <script src="icons.js?v=e6a49add"></script>
-<script src="portrait.js?v=9d138a33"></script>
-<script src="sound.js?v=19b74500"></script>
-<script src="engineer.js?v=abfa47ca"></script>
-<script src="hero.js?v=ebe89c35"></script>
-<script src="network.js?v=694fd59f"></script>
-<script src="labs.js?v=d434ade0"></script>
-<script src="script.js?v=94dae425"></script>
-<script src="pages.js?v=07675683"></script>
-<script src="contact.js?v=764964d4"></script>
-<script data-goatcounter="https://adilmir.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="brand.js?v=a09f5c11"></script>
+<script src="demos.js?v=f9a17519"></script>
+<script src="terminal.js?v=ee05368b"></script>
+<script src="page.js?v=97f0c44e"></script>
 </body>
 </html>
