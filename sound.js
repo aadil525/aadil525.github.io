@@ -1,8 +1,8 @@
-// Soft sounds, made here in code, so there are no sound files. Off until the visitor turns them on.
+// Soft sounds, made here in code, so there are no sound files. On unless the visitor turns them off; browsers hold them back until the first click or tap.
 (() => {
   const Audio = window.AudioContext || window.webkitAudioContext, buttons = [...document.querySelectorAll(".sound")];
   if (!Audio) { buttons.forEach(b => b.remove()); return; }
-  const store = { get: () => { try { return localStorage.getItem("sound") === "on"; } catch { return false; } }, set: v => { try { localStorage.setItem("sound", v ? "on" : "off"); } catch { /* private window */ } } };
+  const store = { get: () => { try { return localStorage.getItem("sound") !== "off"; } catch { return true; } }, set: v => { try { localStorage.setItem("sound", v ? "on" : "off"); } catch { /* private window */ } } };
   let on = store.get(), ctx = null, out = null, waiting = null;
 
   function tone(c, to, at, { from, end = from, time, loud, shape = "sine" }) {
